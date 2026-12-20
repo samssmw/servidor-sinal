@@ -1,0 +1,13 @@
+name: Status do servidor
+on:
+  workflow_dispatch:
+jobs:
+  pingar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pingar
+        run: node ping.mjs
+        env:
+          MC_HOST: ${{ secrets.MC_HOST }}
+          MC_PORTA: ${{ secrets.MC_PORTA }}
